@@ -1,0 +1,27 @@
+{
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "deny": [
+      "mcp__*",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Edit(/.claude/**)",
+      "Edit(/.github/**)",
+      "Edit(/pieces/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/AGENTS.md)",
+      "Edit(/common/contract.md)",
+      "Edit(/package.json)",
+      "Edit(/index.html)",
+      "Edit(/src/main.js)",
+      "Edit(/src/common.css)",
+      "Edit(/tests/timer.test.js)",
+      "Edit(/tests/view.test.js)",
+      "Edit(/tests/alarm.test.js)",
+      "Edit(/tests/together.test.js)",
+      "Edit(/tools/build.mjs)"
+    ]
+  }
+}

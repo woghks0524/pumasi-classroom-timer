@@ -1,0 +1,66 @@
+name: 다 모인 뒤 확인하기
+on:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: finish
+  cancel-in-progress: true
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      test: ${{ steps.see.outputs.test }}
+      build: ${{ steps.see.outputs.build }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: 조각이 다 모였는지 보기
+        id: see
+        run: |
+          set -euo pipefail
+          for id in $(jq -r '.pieces[].id' pumasi.json); do
+            if [ ! -f "submissions/$id.md" ]; then echo "아직 끝나지 않은 조각이 있어요: $id"; exit 0; fi
+          done
+          for k in test build; do if [ -s "pieces/_finish.$k" ]; then echo "$k=yes" >> "$GITHUB_OUTPUT"; fi; done
+  all-test:
+    needs: ready
+    if: needs.ready.outputs.test == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: 합친 시험 돌리기
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then npm install --ignore-scripts --no-audit --no-fund; fi
+          cmd=$(cat pieces/_finish.test)
+          $cmd < /dev/null
+  build:
+    needs: ready
+    if: needs.ready.outputs.build == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: 최종 파일 만들기
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then npm install --ignore-scripts --no-audit --no-fund; fi
+          cmd=$(cat pieces/_finish.build)
+          $cmd < /dev/null
+          mkdir -p /tmp/final
+          while IFS= read -r f; do
+            if [ ! -f "$f" ]; then echo "::error::만들기로 한 파일이 없어요: $f"; exit 1; fi
+            cp --parents "$f" /tmp/final/
+          done < pieces/_finish.files
+      - uses: actions/upload-artifact@v6
+        with: { name: final, path: /tmp/final, if-no-files-found: error, retention-days: 30 }

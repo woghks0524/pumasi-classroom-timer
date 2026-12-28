@@ -1,0 +1,231 @@
+{
+  "slug": "classroom-timer",
+  "lang": "ko",
+  "title": "교실 타이머",
+  "summary": "교실 앞 큰 화면에 띄우는 타이머 웹앱을 만들어요.",
+  "kind": "code",
+  "people": {
+    "min": 3,
+    "max": 3
+  },
+  "results": [
+    {
+      "name": "교실 타이머 웹앱",
+      "files": [
+        "index.html",
+        "src/main.js",
+        "src/common.css",
+        "src/timer.js",
+        "src/view.js",
+        "src/view.css",
+        "src/alarm.js",
+        "src/alarm.css"
+      ]
+    },
+    {
+      "name": "두 번 누르면 열리는 타이머 파일",
+      "files": [
+        "final/classroom-timer.html"
+      ]
+    }
+  ],
+  "finish": {
+    "test": "npm run test:together",
+    "build": "node tools/build.mjs",
+    "files": [
+      "final/classroom-timer.html"
+    ]
+  },
+  "shared": [
+    {
+      "path": "common/contract.md",
+      "purpose": "조각끼리의 약속",
+      "placeholder": false
+    },
+    {
+      "path": "package.json",
+      "purpose": "시험 명령",
+      "placeholder": false
+    },
+    {
+      "path": "index.html",
+      "purpose": "앱을 여는 화면",
+      "placeholder": false
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "세 조각을 잇는 코드",
+      "placeholder": false
+    },
+    {
+      "path": "src/common.css",
+      "purpose": "함께 쓰는 색",
+      "placeholder": false
+    },
+    {
+      "path": "tests/timer.test.js",
+      "purpose": "시간 재기 시험",
+      "placeholder": false
+    },
+    {
+      "path": "tests/view.test.js",
+      "purpose": "화면 시험",
+      "placeholder": false
+    },
+    {
+      "path": "tests/alarm.test.js",
+      "purpose": "알림 시험",
+      "placeholder": false
+    },
+    {
+      "path": "tests/together.test.js",
+      "purpose": "모두 합친 시험",
+      "placeholder": false
+    },
+    {
+      "path": "src/timer.js",
+      "purpose": "시간 재기 조각이 채운다",
+      "placeholder": true
+    },
+    {
+      "path": "src/view.js",
+      "purpose": "타이머 화면 조각이 채운다",
+      "placeholder": true
+    },
+    {
+      "path": "src/alarm.js",
+      "purpose": "알림 조각이 채운다",
+      "placeholder": true
+    },
+    {
+      "path": "src/view.css",
+      "purpose": "타이머 화면 조각이 채운다",
+      "placeholder": true
+    },
+    {
+      "path": "src/alarm.css",
+      "purpose": "알림 조각이 채운다",
+      "placeholder": true
+    },
+    {
+      "path": "tools/build.mjs",
+      "purpose": "다 모이면 한 파일로 묶는 프로그램",
+      "placeholder": false
+    }
+  ],
+  "pieces": [
+    {
+      "id": "timer",
+      "title": "시간 재기",
+      "ask": "시작, 멈춤, 이어 가기를 계산하는 기능",
+      "files": [
+        "src/timer.js"
+      ],
+      "todo": [
+        "약속의 '시간 재기'에 적힌 함수 다섯 개 만들기"
+      ],
+      "notTodo": [
+        "다른 조각의 파일 고치기 (비어 있는 것이 정상이다)",
+        "시험 파일 고치기",
+        "화면이나 소리 만들기"
+      ],
+      "uses": [
+        "common/contract.md"
+      ],
+      "doneWhen": [
+        {
+          "check": "시간 재기 시험이 모두 통과한다",
+          "command": "npm run test:timer"
+        },
+        {
+          "check": "화면 요소와 setInterval을 쓰지 않는다"
+        }
+      ],
+      "publisherChecks": [],
+      "needs": [],
+      "tokens": {
+        "min": 18,
+        "max": 35
+      }
+    },
+    {
+      "id": "view",
+      "title": "타이머 화면",
+      "ask": "교실 뒤에서도 잘 보이는 큰 화면",
+      "files": [
+        "src/view.js",
+        "src/view.css"
+      ],
+      "todo": [
+        "약속의 '타이머 화면'에 적힌 시간, 버튼, 시간 고르기 만들기",
+        "큰 화면과 휴대폰에 맞게 꾸미기"
+      ],
+      "notTodo": [
+        "다른 조각의 파일 고치기 (비어 있는 것이 정상이다)",
+        "시험 파일 고치기",
+        "시간 계산이나 알림 만들기"
+      ],
+      "uses": [
+        "common/contract.md",
+        "src/common.css"
+      ],
+      "doneWhen": [
+        {
+          "check": "화면 시험이 모두 통과한다",
+          "command": "npm run test:view"
+        },
+        {
+          "check": "누를 수 없는 버튼의 모양이 CSS에 따로 정해져 있다"
+        }
+      ],
+      "publisherChecks": [
+        "가로 1280에서 시간 글자가 180px 이상이고, 가로 360에서 옆으로 넘치지 않는다",
+        "누를 수 없는 버튼이 눈으로 구별된다"
+      ],
+      "needs": [],
+      "tokens": {
+        "min": 20,
+        "max": 40
+      }
+    },
+    {
+      "id": "alarm",
+      "title": "끝났을 때 알림",
+      "ask": "시간이 끝나면 글과 짧은 소리로 알리기",
+      "files": [
+        "src/alarm.js",
+        "src/alarm.css"
+      ],
+      "todo": [
+        "약속의 '끝났을 때 알림'에 적힌 함수 두 개 만들기",
+        "소리는 2초 안에 끝나게 만들기"
+      ],
+      "notTodo": [
+        "다른 조각의 파일 고치기 (비어 있는 것이 정상이다)",
+        "시험 파일 고치기",
+        "시간 계산이나 버튼 만들기"
+      ],
+      "uses": [
+        "common/contract.md",
+        "src/common.css"
+      ],
+      "doneWhen": [
+        {
+          "check": "알림 시험이 모두 통과한다",
+          "command": "npm run test:alarm"
+        },
+        {
+          "check": "바깥 소리 파일을 쓰지 않는다"
+        }
+      ],
+      "publisherChecks": [
+        "알림이 화면 위쪽에 보이고 아래 버튼을 가리지 않는다"
+      ],
+      "needs": [],
+      "tokens": {
+        "min": 18,
+        "max": 35
+      }
+    }
+  ]
+}

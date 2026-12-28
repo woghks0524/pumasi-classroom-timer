@@ -1,0 +1,14 @@
+{
+  "name": "pumasi-timer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:timer": "node --test tests/timer.test.js",
+    "test:view": "node --test tests/view.test.js",
+    "test:alarm": "node --test tests/alarm.test.js",
+    "test:together": "node --test tests/together.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

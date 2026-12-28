@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createTimer } from "../src/timer.js";
+const make = (s) => { let t = 1_000_000; const timer = createTimer(s, () => t); return { timer, go: (ms) => { t += ms; } }; };
+const is = (timer, status, left) => assert.deepEqual(timer.state(), { status, left });
+test("시작 전", () => is(make(60).timer, "ready", 60));
+test("시간이 흐르고 소수는 올림한다", () => { const { timer, go } = make(60); timer.start(); go(1000); is(timer, "running", 59); go(500); is(timer, "running", 59); });
+test("멈춘 동안은 흐르지 않고 이어서 간다", () => { const { timer, go } = make(60); timer.start(); go(10_000); timer.pause(); go(99_000); is(timer, "paused", 50); timer.start(); go(5000); is(timer, "running", 45); });
+test("늦게 확인해도 0에서 끝난다", () => { const { timer, go } = make(3); timer.start(); go(50_000); is(timer, "done", 0); timer.start(); timer.pause(); is(timer, "done", 0); });
+test("가는 중에 시작을 또 눌러도 그대로다", () => { const { timer, go } = make(60); timer.start(); go(5000); timer.start(); go(5000); is(timer, "running", 50); });
+test("처음으로", () => { const { timer, go } = make(60); timer.start(); go(5000); timer.reset(); is(timer, "ready", 60); });
+test("시간 바꾸기", () => { const { timer, go } = make(60); for (const n of [0, -1, 1.5, 6000, "60", NaN]) timer.setSeconds(n); is(timer, "ready", 60); timer.setSeconds(180); is(timer, "ready", 180); timer.start(); timer.setSeconds(60); go(1000); is(timer, "running", 179); timer.reset(); is(timer, "ready", 180); });
+test("함수를 떼어 불러도 된다", () => { const { timer, go } = make(60); const { start, pause, reset, setSeconds, state } = timer; start(); go(1000); pause(); assert.equal(state().left, 59); reset(); setSeconds(30); assert.equal(state().left, 30); });
