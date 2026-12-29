@@ -1,1 +1,63 @@
-/* 빈 껍데기. 타이머 화면 조각이 채운다 */
+/* 타이머 화면. 색은 common.css의 변수를 쓴다. */
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 4vh, 40px);
+  padding: clamp(16px, 4vh, 48px) 16px;
+  text-align: center;
+}
+
+.timer-time {
+  font-size: clamp(96px, min(28vw, 48vh), 384px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.timer-controls,
+.timer-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.timer-button {
+  min-height: 56px;
+  padding: 8px 24px;
+  border: 3px solid var(--main);
+  border-radius: 12px;
+  font: inherit;
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.timer-controls .timer-button {
+  min-width: 6em;
+  background: var(--main);
+  color: var(--paper);
+}
+
+.timer-choice {
+  min-width: 4em;
+  background: var(--paper);
+  color: var(--main);
+}
+
+.timer-button:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* 누를 수 없는 버튼: 회색 바탕, 점선 테두리, 흐린 글씨 */
+.timer-button:disabled {
+  background: var(--rest);
+  border-color: var(--ink);
+  border-style: dashed;
+  color: var(--ink);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
