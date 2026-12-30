@@ -1,1 +1,26 @@
-/* 빈 껍데기. 알림 조각이 채운다 */
+/* 끝났을 때 알림. 색은 common.css의 변수를 쓴다. */
+:root {
+  --alarm-height: clamp(72px, 14vh, 144px);
+}
+
+.alarm {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--alarm-height);
+  padding: 0 16px;
+  background: var(--alert);
+  color: var(--paper);
+  font-size: clamp(28px, min(7vw, 8vh), 80px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none; /* 아래로 내린 화면에서 겹쳐도 버튼을 누를 수 있다 */
+}
+
+/* 알림이 있는 동안 화면을 그만큼 내려서 시간과 버튼을 가리지 않는다 */
+body:has(.alarm) {
+  padding-top: var(--alarm-height);
+}
